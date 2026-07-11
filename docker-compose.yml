@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: waste2cash-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: waste2cash
+      POSTGRES_PASSWORD: waste2cash_dev
+      POSTGRES_DB: waste2cash
+    ports:
+      - "5432:5432"
+    volumes:
+      - waste2cash_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U waste2cash -d waste2cash"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  waste2cash_postgres_data:
